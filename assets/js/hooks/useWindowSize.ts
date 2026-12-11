@@ -22,8 +22,13 @@
 /**
  * External dependencies
  */
-import useEvent from '@react-hook/event';
 import { useThrottle } from '@react-hook/throttle';
+import { useEvent } from 'react-use';
+
+/**
+ * WordPress dependencies
+ */
+import { useCallback } from '@wordpress/element';
 
 function getSize() {
 	return [ global.innerWidth, global.innerHeight ];
@@ -51,12 +56,12 @@ export function useWindowSize( {
 		leading
 	);
 
-	function setSize() {
+	const setSize = useCallback( () => {
 		return setThrottledSize( getSize );
-	}
+	}, [ setThrottledSize ] );
 
-	useEvent( window, 'resize', setSize );
-	useEvent( window, 'orientationchange', setSize );
+	useEvent( 'resize', setSize, window );
+	useEvent( 'orientationchange', setSize, window );
 
 	return size;
 }
